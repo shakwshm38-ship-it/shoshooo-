@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 يوم مع شوشو ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+
+        :root {
+            --bg-dark: #0a0a12;
+            --card-bg: #131322;
+            --neon-pink: #ff2a85;
+            --neon-purple: #9d4edd;
+            --neon-cyan: #00f5d4;
+            --neon-red: #ff3b3b;
+            --text-main: #f8f9fa;
+            --text-muted: #a0a0b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(157, 78, 221, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(255, 42, 133, 0.15) 0%, transparent 40%);
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* شاشة تسجيل الدخول */
+        #login-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 18, 0.96);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+
+        #login-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 42, 133, 0.35);
+            border-radius: 24px;
+            padding: 36px 26px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(157, 78, 221, 0.25);
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .login-card h2 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .login-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 22px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 14px;
+        }
+
+        .login-input:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 14px rgba(0, 245, 212, 0.28);
+        }
+
+        .login-error {
+            color: var(--neon-pink);
+            font-size: 14px;
+            min-height: 20px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 30px 20px 55px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            display: none;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* البداية */
+        .badge {
+            display: inline-block;
+            background: rgba(0, 245, 212, 0.1);
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .counter-box {
+            font-size: 96px;
+            font-weight: 900;
+            line-height: 1;
+            margin: 15px 0;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 42, 133, 0.3);
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            color: white;
+            border: none;
+            padding: 13px 32px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 42, 133, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 8px 5px 0;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(255, 42, 133, 0.7);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 13px 26px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+            margin: 8px 5px 0;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* قائمة البطاقات (أنيميشن يمين ويسار) */
+        .items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 25px 0;
+            overflow: hidden;
+        }
+
+        .item-row {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 245, 212, 0.22);
+            border-radius: 16px;
+            padding: 16px 20px;
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            opacity: 0;
+        }
+
+        .item-row.dislike-row {
+            border-color: rgba(255, 42, 133, 0.28);
+            background: rgba(255, 42, 133, 0.05);
+        }
+
+        .item-row.from-right {
+            animation: slideFromRight 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .item-row.from-left {
+            animation: slideFromLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes slideFromRight {
+            from { opacity: 0; transform: translateX(70px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideFromLeft {
+            from { opacity: 0; transform: translateX(-70px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .item-icon {
+            font-size: 26px;
+            min-width: 36px;
+            text-align: center;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .item-desc {
+            font-size: 14px;
+            color: var(--neon-cyan);
+            margin-top: 3px;
+            line-height: 1.5;
+        }
+
+        .sub-heading {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin: 25px 0 12px;
+            text-align: right;
+            border-right: 4px solid var(--neon-cyan);
+            padding-right: 10px;
+        }
+
+        /* قسم اعترافات خالد */
+        .confessions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .confession-card {
+            background: rgba(157, 78, 221, 0.08);
+            border: 1px solid rgba(157, 78, 221, 0.35);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+
+        .confession-card.special-card {
+            border-color: rgba(255, 42, 133, 0.6);
+            background: rgba(255, 42, 133, 0.1);
+            box-shadow: 0 0 15px rgba(255, 42, 133, 0.15);
+        }
+
+        .confession-card.open {
+            border-color: var(--neon-pink);
+            background: rgba(255, 42, 133, 0.07);
+            box-shadow: 0 0 18px rgba(255, 42, 133, 0.18);
+        }
+
+        .confession-header {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            color: #fff;
+            user-select: none;
+        }
+
+        .confession-header:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .confession-arrow {
+            font-size: 14px;
+            color: var(--neon-cyan);
+            transition: transform 0.35s ease;
+            margin-right: 10px;
+        }
+
+        .confession-card.open .confession-arrow {
+            transform: rotate(180deg);
+            color: var(--neon-pink);
+        }
+
+        .confession-body {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            padding: 0 20px;
+            line-height: 2;
+            font-size: 15.5px;
+            color: #f1f1f9;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, padding 0.35s ease;
+        }
+
+        .confession-card.open .confession-body {
+            max-height: 2500px;
+            opacity: 1;
+            padding: 0 20px 20px;
+        }
+
+        /* الرسالة (آلة كاتبة) */
+        .letter-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 42, 133, 0.3);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: right;
+            line-height: 2;
+            font-size: 17px;
+            min-height: 220px;
+            white-space: pre-wrap;
+            margin: 20px 0;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 20px;
+            background: var(--neon-pink);
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* آخر محطة (تيك توك) */
+        .tiktok-box {
+            background: linear-gradient(135deg, rgba(255, 42, 133, 0.14), rgba(0, 245, 212, 0.12));
+            border: 1px solid rgba(0, 245, 212, 0.35);
+            border-radius: 20px;
+            padding: 32px 22px;
+            margin: 18px 0 24px;
+        }
+
+        .tiktok-box .big-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .tiktok-box h2 {
+            font-size: 26px;
+            color: var(--neon-cyan);
+            margin-bottom: 10px;
+        }
+
+        .nav-actions {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- شاشة تسجيل الدخول (الاسم فقط) -->
+<div id="login-overlay">
+    <div class="login-card">
+        <div class="badge">100 يوم ✨</div>
+        <h2>تسجيل الدخول</h2>
+        <p>اكتبي اسمك عشان تفتح لك الصفحة</p>
+        <input type="text" id="visitor-name" class="login-input" placeholder="اكتبي اسمك هنا..." onkeydown="if(event.key==='Enter') enterSite()">
+        <div class="login-error" id="login-error"></div>
+        <button class="btn-primary" style="width: 100%;" onclick="enterSite()">دخول ✨</button>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- القسم 1: البداية -->
+    <div id="sec-home" class="section active">
+        <div class="badge">الخميس • 24 ديسمبر 2026</div>
+        <div class="counter-box" id="day-counter">0</div>
+        <h1 id="welcome-title">يوم من الستريك مع شوشو ✨</h1>
+        <p class="subtitle">
+            من أول يوم لين يومنا الـ 100.. كل يوم كان أحلى من اللي قبله.<br>
+            سويت لك هذا الموقع البسيط بمناسبة اليوم المميز!
+        </p>
+        <div class="nav-actions">
+            <button class="btn-primary" onclick="goToSection('sec-likes')">ابدئي الرحلة ←</button>
+        </div>
+    </div>
+
+    <!-- القسم 2: الأشياء اللي تحبها شوشو -->
+    <div id="sec-likes" class="section">
+        <h1>الأشياء اللي تحبها شوشو 💖</h1>
+        <p class="subtitle">كل تفصيل يخصك ويسعدك محفوظ هنا</p>
+
+        <div class="items-list" id="likes-list">
+            <div class="item-row">
+                <div class="item-icon">🎮</div>
+                <div class="item-content">
+                    <div class="item-title">لعبتك المفضلة</div>
+                    <div class="item-desc">ايفيد (Evade)</div>
+                </div>
+            </div>
+
+            <div class="item-row">
+                <div class="item-icon">🎨</div>
+                <div class="item-content">
+                    <div class="item-title">لونك المفضل</div>
+                    <div class="item-desc">أزرق كحلي</div>
+                </div>
+            </div>
+
+            <div class="item-row">
+                <div class="item-icon">🐎</div>
+                <div class="item-content">
+                    <div class="item-title">هوايتك المفضلة</div>
+                    <div class="item-desc">ركوب الخيل</div>
+                </div>
+            </div>
+
+            <div class="item-row">
+                <div class="item-icon">🧋</div>
+                <div class="item-content">
+                    <div class="item-title">مشروبك المفضل</div>
+                    <div class="item-desc">دولجي لجي</div>
+                </div>
+            </div>
+
+            <div class="item-row">
+                <div class="item-icon">🎬</div>
+                <div class="item-content">
+                    <div class="item-title">أفلامك المفضلة</div>
+                    <div class="item-desc">الأنمي</div>
+                </div>
+            </div>
+
+            <div class="item-row">
+                <div class="item-icon">🌅</div>
+                <div class="item-content">
+                    <div class="item-title">أكثر وقت تحبينه</div>
+                    <div class="item-desc">وقت الغروب</div>
+                </div>
+            </div>
+
+            <div class="item-row">
+                <div class="item-icon">🎵</div>
+                <div class="item-content">
+                    <div class="item-title">أغنيتك المفضلة</div>
+                    <div class="item-desc">فرصة مجنونة</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-heading">وأشياء ثانية تحبها شوشو ✨</div>
+
+        <div class="items-list" id="likes-extra-list">
+            <div class="item-row">
+                <div class="item-icon">🌊</div>
+                <div class="item-content"><div class="item-title">البحر</div></div>
+            </div>
+            <div class="item-row">
+                <div class="item-icon">📜</div>
+                <div class="item-content"><div class="item-title">القصايد</div></div>
+            </div>
+            <div class="item-row">
+                <div class="item-icon">🍫</div>
+                <div class="item-content"><div class="item-title">حليب شوكولاتة</div></div>
+            </div>
+            <div class="item-row">
+                <div class="item-icon">🍬</div>
+                <div class="item-content"><div class="item-title">كندر</div></div>
+            </div>
+            <div class="item-row">
+                <div class="item-icon">🥔</div>
+                <div class="item-content"><div class="item-title">بطاطس تسالي كمون وليمون</div></div>
+            </div>
+            <div class="item-row">
+                <div class="item-icon">🌷</div>
+                <div class="item-content"><div class="item-title">ورد بايب كلينر</div></div>
+            </div>
+            <div class="item-row">
+                <div class="item-icon">🚗</div>
+                <div class="item-content"><div class="item-title">الطلعات</div></div>
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <button class="btn-secondary" onclick="goToSection('sec-home')">→ رجوع</button>
+            <button class="btn-primary" onclick="goToSection('sec-dislikes')">الأشياء اللي ما تحبها ←</button>
+        </div>
+    </div>
+
+    <!-- القسم 3: الأشياء اللي ما تحبها شوشو -->
+    <div id="sec-dislikes" class="section">
+        <h1>الأشياء اللي ما تحبها شوشو 🚫</h1>
+        <p class="subtitle">قائمة الممنوعات الرسمية</p>
+
+        <div class="items-list" id="dislikes-list">
+            <div class="item-row dislike-row">
+                <div class="item-icon">⛈️</div>
+                <div class="item-content"><div class="item-title">البرق والرعد</div></div>
+            </div>
+            <div class="item-row dislike-row">
+                <div class="item-icon">🗣️</div>
+                <div class="item-content"><div class="item-title">الصراخ</div></div>
+            </div>
+            <div class="item-row dislike-row">
+                <div class="item-icon">🚪</div>
+                <div class="item-content"><div class="item-title">تقفيل الأبواب</div></div>
+            </div>
+            <div class="item-row dislike-row">
+                <div class="item-icon">🌑</div>
+                <div class="item-content"><div class="item-title">الظلام</div></div>
+            </div>
+            <div class="item-row dislike-row">
+                <div class="item-icon">😤</div>
+                <div class="item-content"><div class="item-title">الأنانية</div></div>
+            </div>
+            <div class="item-row dislike-row">
+                <div class="item-icon">🤥</div>
+                <div class="item-content"><div class="item-title">الكذب</div></div>
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <button class="btn-secondary" onclick="goToSection('sec-likes')">→ رجوع</button>
+            <button class="btn-primary" onclick="goToSection('sec-confessions')">اعترافات خالد ←</button>
+        </div>
+    </div>
+
+    <!-- القسم 4: اعترافات خالد -->
+    <div id="sec-confessions" class="section">
+        <h1>اعترافات خالد 💌</h1>
+        <p class="subtitle">اضغطي على كل رسالة عشان تفتح لك وحدة وحدة</p>
+
+        <div class="confessions-list">
+            <div class="confession-card" onclick="toggleConfession(this)">
+                <div class="confession-header">
+                    <span>الرسالة 1</span>
+                    <span class="confession-arrow">▼</span>
+                </div>
+                <div class="confession-body">صح إني ما قد قلت لك، لكن والله مرة أحب أسمع صوتك، وربي لما أسمعه يجيني راحة بشكل مو طبيعي.</div>
+            </div>
+
+            <div class="confession-card" onclick="toggleConfession(this)">
+                <div class="confession-header">
+                    <span>الرسالة 2</span>
+                    <span class="confession-arrow">▼</span>
+                </div>
+                <div class="confession-body">ودي تسجلين لي فويس 10 ساعات وأنتِ تقولين قصص عشان قبل لا أنام أسمع القصص (لكن كثيرة 10 ساعات وأنا أبي راحتك يا عيوني).</div>
+            </div>
+
+            <div class="confession-card" onclick="toggleConfession(this)">
+                <div class="confession-header">
+                    <span>الرسالة 3</span>
+                    <span class="confession-arrow">▼</span>
+                </div>
+                <div class="confession-body">تصدقين شي غريب بس يعجبني فيك.. مثلاً لما أقول لك فينك وترسلين لي صورة.</div>
+            </div>
+
+            <div class="confession-card" onclick="toggleConfession(this)">
+                <div class="confession-header">
+                    <span>الرسالة 4</span>
+                    <span class="confession-arrow">▼</span>
+                </div>
+                <div class="confession-body">أحبك مرة مرهههههه 💖</div>
+            </div>
+
+            <div class="confession-card" onclick="toggleConfession(this)">
+                <div class="confession-header">
+                    <span>الرسالة 5 !!!</span>
+                    <span class="confession-arrow">▼</span>
+                </div>
+                <div class="confession-body">شوفي بكل اختصار يا شوشو، أحبك، وأنتِ الشخص الوحيد اللي أحب أكمل الحياة معاه.</div>
+            </div>
+
+            <div class="confession-card" onclick="toggleConfession(this)">
+                <div class="confession-header">
+                    <span>الرسالة 6</span>
+                    <span class="confession-arrow">▼</span>
+                </div>
+                <div class="confession-body">ما أدري أنتِ إيش سويتي فيني، وربي صرت بس أبي أكلمك، والله ما أهدى لين أكلمك.</div>
+            </div>
+
+            <div class="confession-card" onclick="toggleConfession(this)">
+                <div class="confession-header">
+                    <span>الرسالة 7 (صراحة ترددت أقولها لكن بقول)</span>
+                    <span class="confession-arrow">▼</span>
+                </div>
+                <div class="confession-body">تراني مرة أحب أسمع صوتك، وأنا أقولك ليه.. أنتِ حطي نفسك مكاني، إيش في أحلى من تسمعين صوت الشخص اللي تحبينه وتتطمنين عليه؟ وما أدري مرة شعور غريب وحلووووووووووووووووو حلوووووووو وحلووووووو وحلوووو، لما أسمع صوتك وربي ما أعرف كيف أكمل يومي.</div>
+            </div>
+
+            <div class="confession-card" onclick="toggleConfession(this)">
+                <div class="confession-header">
+                    <span>الرسالة 8</span>
+                    <span class="confession-arrow">▼</span>
+                </div>
+                <div class="confession-body">بقولك ولازم تعرفين يا شيخة، الفترة الجاية اختبارات وأنتِ عارفة إن الواحد يكون مو طايق نفسه، وأبيك تعرفين حتى لو أسبوع الاختبارات ما تكلمنا كثير، تراني ببقى أحبك حتى لو رسالة وحدة باليوم.. أحبك. وحتى أنتِ لو تضايقتي ولا خلاص مرة طفشتي ولا هرموناتك اشتغلت، تعالي عندي.. عشاني يا شيخة والله إني أحبك.</div>
+            </div>
+
+            <div class="confession-card special-card" onclick="toggleConfession(this)">
+                <div class="confession-header">
+                    <span>الرسالة 9 (أهم رسالة وأهم اعترافاتي يا شوشووو) 💖</span>
+                    <span class="confession-arrow">▼</span>
+                </div>
+                <div class="confession-body">ترا الكلام قاعد أكتبه يوم الربوع قبل والله لا أعرف وش بتسوي لي المفاجأة حقتك.
+وصراحة أتوقع المفاجأة هي إنك ترسلي فويس، مدري والله الشي الوحيد اللي توقعته صراحة حاولت أفكر ما جا أي شي صراحة.
+
+شوفي يا شوشو، أبيك تعرفي إنك غالية عندي مرهه والله إنك أغلى إنسانة عرفتها وحبيتها أنتِ.
+يا شوشو حاب أقولك إنو ذي أحلى 100 يوم مرت في حياتي وأنتِ السبب الوحيد صراحة، مدري كيف أوصف الشعور اللي بقلبي معرف كيف أوصفه لكن اتأكدي 100% إنو مكانك بقلبي يا شوشو.
+
+ولو تسأليني ليش أحب أسمع صوتك بجاوبك وبكل صراحة، أول حاجة ما شاء الله ربي صوتك ياخذ العقل وحلوووو تبارك الرحمن عليكككك والواحد من جد يقدر يشوف إنك بخير ولا لا من صوتك بس من جد ياخذ العقل تبارك الرحمن، لو بيدي أخليك كل دقيقة ترسلي فويس عشانننن من جد أتطمنننننننننننن عليككككككككككككك يا شوشووووووو وهاذي أكبر شوشو مني لك أحبك يا شوشووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووووو
+
+فديتكككككك والله تراني والله مرهههه مرهههه وذي يمكن أول مرة أقولك فيها تراني مقدررر الأشياء اللي أنتِ تسويها لي زي قبل لا تخرجي تقولي لي وإذا رجعتي تقولي لي ولما تقولي لي كيف كان يومك حرفياً بأدق التفاصيل وربي من جد أحبك يا شوشو وكل كلمة منك لها مكان في قلبي حتى يمكن أنتِ تشوفي الأشياء ذي صغيرة ومحد ينتبه عليها لكن أنا مقدرهااااا والله زي يا روحي يا عيوني وأشياء كثير يمكن أنتِ ما انتبهتي لها أساساً وربي أقدر أي شي تسويه لي يا شيخة.
+
+وصح ترا خوفي والله عليك مو بس كلام لا والله إذا ما تدري وربي أخاف عليك مرة من أي شي يضرك وأنتِ والله تستاهلي كل شي سبحان الله كيف ملاك زيك عايشة معانا في الدنيا؟ تبارك الرحمن عليك الله يحميك من كل شي ومن كل عين يا رب.
+
+وصححح تراني والله أحب كل شي كللل شي فيكككك يا روحي والله لين ذحين ما شفت منك إلا كل خير والله والله يديمنا لبعض ولا نفترق يا رب، وصحححح يمكن ذي أول مرة أقولك إني مرهه أحب أشوف ريبوستاتك مرة أحب أشوفها والله، وصحح أبيك هنا على راحتك ولا أبي أي شي يخليك متضايقة وتراني قاعد أمزح لما قلت أبيك تسجلي فويس 10 ساعات قصص من باب المبالغة والله وعمري أنا ما راح أضغط عليك بشي ما تحبي تسويه حتى لو كنت أنا أبغاه وأنا أحبك بفويس وبدون فويس وأنتِ شوفي اللي يخليك مرتاحة وسويه عادي أي شي منك والله حلووو.
+
+وعلشاني يا شوشو في أي وقت لو كنتي متضايقة تعالي عندي والله وأنا قلت والله ما عندي أي مشكلة أصحى من عز نومي وأكون معك إذا كنتي متضايقة ولا زعلانة مني ولا من غيري، توعديني أول ما تتضايقي في أي وقت تقدري تتكلمي فيه على طول تجي وتفضفضي كل اللي بقلبك؟؟ وعد مني يا شوشو ما أتغير عليك مهما صار بيننا حتى لو لا سمح الله صار بيننا مشكلة صدقيني ما راح أتغير عليكككك.
+
+وصححح ترااا والله مرة أحب شخصيتك لما تغاريييي فديتكككك والله وبكل اختصار تراني من بعدك والله ما صرت أشوف أي بنت وأنا أقولك ليه عشان والله أنا مكتفي فيك ومرتاح معاك وخلاص ما أبغي إلا أنتِ وبس وأنتِ خليتيني أكتفي فيك وحدك بس، أنا لقيت منك الكلام الحلو والكلام الطيب والله أشياء مرة كثير حلوة ومن جد أنا لقيت مين يحبني بجد ولقيت نفسي حبيته بكل قلبي والله وما عندي القدرة أبداً إني أستغني عنك لو دقيقة واحدة، ودي كل مرة تكوني معصبة ولا هرموناتك اشتغلت حتى لو على الخفيف تعالي عندي وطلعي كل اللي بقلبك وراح تلاقيني أول واحد واقف معاك لو أنتِ كنتي صح ولا غلط وأنتِ أساساً ما فيك غلط ولا تسوي الغلط عشان أنتِ ملاك.
+
+وحاب أقولك ودي إنك تجي لما تتضايقي ولا تكوني زعلانة مني ولا من غيري طيب تعالي وقولي مثلاً: خالد موجود أبيك بموضوع ولا تراني مرة متضايقة ولا مرة زعلانة وأبشري بكون معاك لين تهدي يا شوشو، وأيوا صححح تراك والله على بالي 24 في 24 في 24 ساعة.
+
+وصح إذا راح ترسلي رسالة طويلة ولا كلام كثير يكون أحسن والله يا شوشو ترسليه في التيك توك عشان هنا لا يعلق ويروح كل شي.
+
+وآخر شي أقوله هنا برسالة 100 يوم إني دايماً أدعي ربي نكون لبعض خير يا رب ونعوض بعض عن الدنيا كلها وهذا آخرررر شي أقوله لك إني أحبك ❤️</div>
+            </div>
+        </div>
+                    <div class="confession-card" onclick="toggleConfession(this)">
+                <div class="confession-header">
+                    <span>الرسالة 10</span>
+                    <span class="confession-arrow">▼</span>
+                </div>
+                <div class="confession-body">يمكن ما قد قلت، لكن والله لما تغيبين عني ما أدري إيش يصير فيني يا شوشووووووووووووووووووووو</div>
+            </div>
+
+            <div class="confession-card" onclick="toggleConfession(this)">
+                <div class="confession-header">
+                    <span>الرسالة 11</span>
+                    <span class="confession-arrow">▼</span>
+                </div>
+                <div class="confession-body">تراني مقدر كل شي تسوينه علشاني يا شوشو، لا تنسين.</div>
+            </div>
+
+            <div class="confession-card" onclick="toggleConfession(this)">
+                <div class="confession-header">
+                    <span>الرسالة 12</span>
+                    <span class="confession-arrow">▼</span>
+                </div>
+                <div class="confession-body">تصدقين في أوقات مرههه مرههههه أشتاق لك بشكل مو طبيعي ولا أدري إيش يصير فيني، وربي ما أهدى ويكون كل شي تمام لين أكلمك وكمان أتطمن عليك.</div>
+            </div>
+
+            <div class="confession-card" onclick="toggleConfession(this)">
+                <div class="confession-header">
+                    <span>الرسالة 13</span>
+                    <span class="confession-arrow">▼</span>
+                </div>
+                <div class="confession-body">أنا أحب آخذ رأيك والله مرهههه، وخاصة لما أخليك أنتِ بنفسك تختارين لي شي.</div>
+            </div>
+
+
+        <div class="nav-actions">
+            <button class="btn-secondary" onclick="goToSection('sec-dislikes')">→ رجوع</button>
+            <button class="btn-primary" onclick="goToSection('sec-letter')">رسالة الـ 100 ←</button>
+        </div>
+    </div>
+
+    <!-- القسم 5: الرسالة -->
+    <div id="sec-letter" class="section">
+        <h1>رسالة اليوم الـ 100 💌</h1>
+        <p class="subtitle">اضغطي الزر عشان تبدأ الرسالة تنكتب</p>
+        <button class="btn-primary" onclick="startTypewriter()">اقرئي الرسالة ▶</button>
+        <div class="letter-box" id="letter-text"></div>
+        <div class="nav-actions">
+            <button class="btn-secondary" onclick="goToSection('sec-confessions')">→ رجوع</button>
+            <button class="btn-primary" onclick="goToSection('sec-end')">آخر محطة ←</button>
+        </div>
+    </div>
+
+    <!-- القسم 6: آخر محطة -->
+    <div id="sec-end" class="section">
+        <div class="tiktok-box">
+            <div class="big-icon">📱</div>
+            <h2>الرد يا شوشو في التيك توك</h2>
+            <p class="subtitle" style="margin-bottom: 0;">
+                عشان لا يعلق هنا ويروح أي كلام، أرسلي ردك هناك في التيك توك ✨
+            </p>
+        </div>
+        <div class="nav-actions">
+            <button class="btn-secondary" onclick="goToSection('sec-letter')">→ رجوع للرسالة</button>
+            <button class="btn-primary" onclick="goToSection('sec-home')">البداية ✨</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1575938495174942846/fqKYZLc7Gh8L4zULl7KZ1zRXdnMiWfjlhpPqLATy2tKuomqRLBR7qNNQLGV-Ll4t15zC";
+
+    const LETTER_CONTENT = `على كفّ الغروب انكتبت حكايتنا،
+مية يوم، والبحر يشهد على حلاوتنا،
+يا "شوشو" يا ضيّ كل ليلٍ عابر،
+وجودك لحاله يكفي يرتّب دنيتنا.
+
+شوشو الغالية..
+والله إني مرة أحبك، أحبك حب كبير مرهههه،
+وإن شاء الله يكون بيننا نصيب يا رب.
+كل عام وأنتِ بخير وأيامنا دايمًا مع بعض أحلى وأجمل ✨💖`;
+
+    // تسجيل الدخول بالاسم وإرسال إشعار فوري للديسكورد
+    async function enterSite() {
+        const input = document.getElementById('visitor-name');
+        const errorEl = document.getElementById('login-error');
+        const name = input.value.trim();
+
+        if (!name) {
+            errorEl.textContent = "اكتبي اسمك أول ✨";
+            return;
+        }
+
+        errorEl.textContent = "";
+        document.getElementById('welcome-title').textContent = `أهلًا ${name} • 100 يوم مع شوشو ✨`;
+        document.getElementById('login-overlay').classList.add('hidden');
+        startCounter();
+
+        try {
+            await fetch(DISCORD_WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    content: `🔔 **في شخص دخل الموقع الآن!**\n👤 الاسم: **${name}**`
+                })
+            });
+        } catch (err) {
+            // تجاهل خطأ الشبكة حتى لا يعطل الدخول
+        }
+    }
+
+    // التنقل بين الأقسام مع تفعيل أنيميشن السطور
+    function goToSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        const target = document.getElementById(id);
+        target.classList.add('active');
+
+        if (id === 'sec-likes') {
+            animateRows('#sec-likes .item-row');
+        } else if (id === 'sec-dislikes') {
+            animateRows('#sec-dislikes .item-row');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // أنيميشن: سطر من اليمين وسطر من اليسار
+    function animateRows(selector) {
+        const rows = document.querySelectorAll(selector);
+        rows.forEach((row, index) => {
+            row.classList.remove('from-right', 'from-left');
+            row.style.opacity = '0';
+            row.style.animationDelay = '0s';
+            void row.offsetWidth;
+            row.style.animationDelay = `${index * 0.12}s`;
+            row.classList.add(index % 2 === 0 ? 'from-right' : 'from-left');
+        });
+    }
+
+    // فتح/إغلاق رسائل اعترافات خالد بأنيميشن
+    function toggleConfession(card) {
+        card.classList.toggle('open');
+    }
+
+    // العداد والمفرقعات بعد الدخول
+    let counterStarted = false;
+    function startCounter() {
+        if (counterStarted) return;
+        counterStarted = true;
+        let currentCount = 0;
+        const counterEl = document.getElementById('day-counter');
+        const counterTimer = setInterval(() => {
+            currentCount += 2;
+            if (currentCount >= 100) {
+                currentCount = 100;
+                clearInterval(counterTimer);
+                fireConfetti();
+            }
+            counterEl.textContent = currentCount;
+        }, 30);
+    }
+
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function fireConfetti() {
+        const colors = ['#ff2a85', '#9d4edd', '#00f5d4', '#ffd166', '#ffffff'];
+        for (let i = 0; i < 120; i++) {
+            particles.push({
+                x: window.innerWidth / 2,
+                y: window.innerHeight / 2,
+                vx: (Math.random() - 0.5) * 16,
+                vy: (Math.random() - 0.5) * 16 - 4,
+                size: Math.random() * 8 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                life: 100
+            });
+        }
+    }
+
+    function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, i) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.25;
+            p.life--;
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = Math.max(p.life / 100, 0);
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+            if (p.life <= 0) particles.splice(i, 1);
+        });
+        requestAnimationFrame(animateConfetti);
+    }
+    animateConfetti();
+
+    // تأثير الآلة الكاتبة
+    let typingInterval;
+    function startTypewriter() {
+        clearInterval(typingInterval);
+        const box = document.getElementById('letter-text');
+        box.innerHTML = '';
+        let i = 0;
+        typingInterval = setInterval(() => {
+            if (i < LETTER_CONTENT.length) {
+                box.innerHTML = LETTER_CONTENT.slice(0, i + 1) + '<span class="cursor"></span>';
+                i++;
+            } else {
+                clearInterval(typingInterval);
+                box.innerHTML = LETTER_CONTENT;
+            }
+        }, 45);
+    }
+</script>
+
+</body>
+</html>
